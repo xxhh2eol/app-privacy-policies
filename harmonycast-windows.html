@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鸿影速递 Windows 接收端隐私政策 · HarmonyCast for Windows Privacy Policy</title>
+  <meta name="description" content="鸿影速递 Windows 接收端隐私政策（中英双语）。HarmonyCast for Windows Privacy Policy (Chinese and English).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="隐私政策导航">
+    <a href="index.html">政策列表</a>
+    <a href="#en" lang="en">English</a>
+  </nav>
+  <main>
+    <article id="zh-hans" aria-labelledby="title-zh">
+      <h1 id="title-zh">鸿影速递 Windows 接收端隐私政策</h1>
+      <dl>
+        <dt>运营者</dt>
+        <dd>xxhheol（Microsoft Store 发布者显示名）</dd>
+        <dt>版本</dt>
+        <dd>1.0</dd>
+        <dt>生效日期</dt>
+        <dd><time datetime="2027-01-01">2027 年 1 月 1 日</time></dd>
+        <dt>适用范围</dt>
+        <dd>通过 Microsoft Store 分发的「鸿影速递」Windows 接收端（桌面版）</dd>
+        <dt>联系邮箱</dt>
+        <dd><a href="mailto:wanxinghaistudio@outlook.com">wanxinghaistudio@outlook.com</a></dd>
+      </dl>
+
+      <p>鸿影速递（HarmonyCast）是一款局域网投屏工具：手机把屏幕画面与声音投送到同一网络内的 Windows 电脑。我们重视你的隐私，本政策说明 Windows 接收端如何处理你的信息。本政策仅适用于通过 Microsoft Store 分发的 Windows 接收端；手机端、网页接收端和 Mac 接收端的数据处理方式请参阅各自的隐私说明。</p>
+
+      <h2>1. 核心结论</h2>
+      <ul>
+        <li>无需注册账号。应用不会将你的个人信息上传到开发者或第三方服务器，不会出售或共享你的个人信息，也不连接开发者或第三方服务器。</li>
+        <li>应用仅在本机处理实现局域网投屏所必需的数据（见第 3 节），这些数据只保存在你的电脑上。</li>
+        <li>应用不集成广告、统计、崩溃上报或推送 SDK。</li>
+        <li>投屏画面和声音仅在本机内存中实时解码和播放，不保存为录屏或录音文件，不经过云端。</li>
+        <li>设备记录、偏好设置和诊断日志只保存在你的电脑本机，你可以查看、清理和删除。</li>
+        <li>手机与本机的连接使用配对认证；投屏数据使用会话密钥加密传输。</li>
+      </ul>
+
+      <h2>2. 设备发现与扫码配对</h2>
+      <p>应用运行时会通过 mDNS（UDP 5353）在局域网内发布本机接收服务，并查找可连接的手机。为了识别设备、合并重复记录和建立连接，应用会处理本机与对端设备的名称、机型、设备标识、局域网地址和端口。</p>
+      <p>即使尚未配对，同一局域网内的其他设备也可能通过 mDNS 看到这台电脑的名称、主机名、局域网地址、接收端口、系统类型、设备形态（笔记本或台式机）和系统提供的稳定设备标识（Windows MachineGuid）。建议只在可信网络中使用。</p>
+      <p>配对二维码包含这台电脑的连接地址与端口、设备名称、设备标识、机型、系统类型、设备形态和配对密钥。请只让你信任的手机扫码，不要公开二维码或包含二维码的截图。</p>
+
+      <h2>3. 应用在本机处理哪些数据</h2>
+      <p>除你主动发送支持邮件外，应用不会将以下数据上传到开发者或第三方服务器。</p>
+      <ul>
+        <li><strong>配对密钥：</strong>本机随机生成的 32 字节密钥（Base64Url 编码），保存在 <code>%LOCALAPPDATA%\HarmonyCast\settings.json</code> 的 <code>harmonycast.pairingKey</code> 键中。用于手机与本机建立加密连接和识别已配对设备。它会通过配对二维码提供给你信任的手机，不会上传到服务器。重置密钥后，旧密钥失效。</li>
+        <li><strong>已连接设备记录：</strong>已配对手机的设备标识、设备名称、设备型号和最近连接时间，保存在同一文件的 <code>knownPhones</code> 中。用于设备列表展示、免重复确认和断线重连。</li>
+        <li><strong>本机设备信息：</strong>Windows 计算机名、BIOS 机型名称、设备形态（笔记本或台式机）、系统类型和 Windows MachineGuid（系统提供的设备标识）。用于生成配对二维码、局域网广播、识别本机和配对认证。其中设备名称、系统类型、设备形态和 MachineGuid 可能被同一局域网内的设备通过 mDNS 看到；计算机名、机型、系统类型、设备形态和设备标识会出现在配对二维码中。这些信息不会上传到互联网。</li>
+        <li><strong>应用偏好：</strong>音量、静音、配色、画面旋转、关闭窗口行为和声波显示样式，保存在 <code>settings.json</code> 中，用于记住你的使用偏好。</li>
+        <li><strong>网络信息：</strong>本机局域网地址、接收端口（TCP 9000–9100，自动选择可用端口），以及当前连接手机的 IP 地址和端口。用于设备发现、建立连接和网络诊断。当前连接地址可能写入本机诊断日志。</li>
+        <li><strong>诊断日志：</strong>保存在 <code>%LOCALAPPDATA%\HarmonyCast\diag.log</code> 及其轮转备份 <code>diag.1.log</code>。日志记录启动时间、运行状态、当前对端地址与端口、对端设备名称、设备标识与机型、帧率、码率、解码与显示延迟、丢帧与错误计数、播放状态、窗口尺寸等运行指标，仅用于本机排障。</li>
+        <li><strong>投屏内容：</strong>画面与声音仅在内存中临时缓冲、解码和播放，不保存为录屏或录音文件。</li>
+        <li><strong>支持邮件：</strong>你主动发邮件时，我们会收到你的邮箱地址、邮件正文和附件，仅用于处理你的请求。</li>
+      </ul>
+      <p>应用不读取你的文档、照片、通讯录或位置，不使用麦克风、相机，也不采集本机屏幕；Windows 接收端只接收手机主动推送的投屏数据。应用会读取 Windows 提供的计算机名、MachineGuid、BIOS 机型名称和电池状态（用于判断笔记本或台式机），用于上述设备展示、二维码与配对认证。只有你点击「复制日志路径」时，应用会把本机日志文件路径写入剪贴板；它不会读取剪贴板内容。</p>
+
+      <h2>4. 网络访问与系统权限</h2>
+      <ul>
+        <li><strong>本地网络：</strong>应用声明 <code>privateNetworkClientServer</code> 能力，并随安装包预置防火墙规则，允许 TCP 9000–9100 入站、UDP 5353 入站和出站。应用通过这些端口在同一局域网内发现设备、响应连接和接收投屏。</li>
+        <li><strong>不访问互联网：</strong>应用不请求开发者或第三方服务器，不内置更新检查，主要功能也不需要互联网连接。</li>
+        <li><strong>桌面运行权限：</strong>作为 WinUI 3 桌面应用，安装包声明 <code>runFullTrust</code> 能力，用于本机界面、音视频解码渲染、读写本机设置与诊断日志，以及局域网通信。该能力不会用于收集或上传你的数据。</li>
+        <li><strong>无需额外权限：</strong>应用不需要麦克风、相机、位置、通知、通讯录或文件库权限。</li>
+      </ul>
+
+      <h2>5. 数据安全</h2>
+      <ul>
+        <li>手机连接时，应用先使用配对密钥完成身份认证。每次会话生成临时 ECDH 密钥对（NIST P-256），通过 HKDF-SHA256 派生会话密钥，投屏画面、声音和控制消息使用 AES-256-GCM 逐帧加密。</li>
+        <li>媒体连接只接受加密的 v2 协议，不提供明文降级。</li>
+        <li>用于局域网设备发现和投屏请求的控制消息可能以明文交换设备名称、地址、端口和设备标识；投屏画面和声音不会以明文传输。</li>
+        <li>配对密钥由本机随机生成并只保存在本机。你可以在「设置 → 传输安全 → 重置配对密钥」更换密钥；重置后旧密钥失效，所有已配对手机都需要重新扫码。</li>
+        <li>如果配对二维码意外泄露，或你希望撤销旧配对，请先停止推送，再重置配对密钥。</li>
+        <li>由于连接需要配对认证且经过加密，同一局域网内的其他设备无法通过认证，也无法解密投屏内容。</li>
+        <li>「接收自检」在本机回环接口内生成并接收测试流，不使用局域网或互联网。</li>
+      </ul>
+
+      <h2>6. 数据共享与第三方</h2>
+      <ul>
+        <li>我们不会向任何第三方出售、出租、共享、转让或公开披露你的数据。</li>
+        <li>应用不集成广告、统计、崩溃上报、推送等第三方 SDK，也不连接开发者服务器。</li>
+        <li>Microsoft Store 作为分发平台，可能按照 Microsoft 自身的隐私声明收集安装、购买或使用数据。这些数据由 Microsoft 处理，开发者无法查看其中的个人数据。</li>
+        <li>你主动发送支持邮件时，邮件服务由 Microsoft Outlook 提供，Microsoft 可能按其隐私声明处理相关数据。我们只将邮件用于回复你的请求。</li>
+        <li>我们不运营服务器端数据库，开发者不持有你的设备记录、投屏内容或诊断日志。只有在法律明确要求且我们实际持有相关数据（例如你主动发送的支持邮件）时，我们才会依法配合有权机关。</li>
+      </ul>
+
+      <h2>7. 数据保存与删除</h2>
+      <ul>
+        <li>本机数据保留在你的电脑上，直到你主动删除、重置或卸载应用。应用不保留服务器端副本。</li>
+        <li><strong>设备记录：</strong>在设备列表中删除单条记录，或点击「清空」清除全部已连接设备记录。清空记录不会撤销配对密钥。</li>
+        <li><strong>配对密钥：</strong>在「设置 → 传输安全 → 重置配对密钥」生成新密钥，使旧密钥失效。</li>
+        <li><strong>诊断日志：</strong>每次启动应用时，会截断当前 <code>diag.log</code> 并清理以前运行留下的旧日志；运行中当前日志超过约 10 MB 时会轮转为 <code>diag.1.log</code>，只保留最近一份轮转备份。可在「设置 → 诊断日志」查看日志位置或清理旧日志；要删除本次运行的日志，请退出应用后删除 <code>%LOCALAPPDATA%\HarmonyCast\diag.log</code> 和 <code>diag.1.log</code>。</li>
+        <li><strong>全部应用数据：</strong>退出应用后删除 <code>%LOCALAPPDATA%\HarmonyCast\</code> 文件夹，即可删除设置、设备记录、配对密钥和日志。卸载 Microsoft Store 安装的应用会删除应用文件，但不会自动删除这个自建数据目录；如系统未清理，请在卸载后手动删除该目录。</li>
+      </ul>
+
+      <h2>8. 儿童隐私</h2>
+      <p>本应用是面向一般用户的局域网投屏工具，不面向儿童设计。应用不收集任何人的个人信息，我们也不会在知情情况下收集儿童个人信息。</p>
+
+      <h2>9. 数据跨境</h2>
+      <p>应用本身不向境外传输任何数据；投屏内容、设备记录和诊断日志只在本机与同一局域网内的设备之间处理。你主动发送支持邮件时，邮件服务由 Microsoft Outlook 提供，邮件可能在中国境外处理或存储；如你不同意，请不要发送邮件。</p>
+
+      <h2>10. 你的权利</h2>
+      <p>根据适用的隐私法律，你可能有权查阅、复制、更正、补充或删除你的个人信息，限制或反对处理，要求数据可携带，撤回同意（如适用），以及向监管机构投诉。由于应用数据保存在你的电脑上，你可以直接通过应用内的设备列表、重置配对密钥和删除数据目录来行使这些权利。</p>
+      <p>对于你主动发送的支持邮件，或需要我们就隐私问题提供协助，请通过下方邮箱联系我们。我们可能需要核验你的请求，并会在适用法律要求的期限内答复，一般在 3 个工作日内回复。</p>
+
+      <h2>11. 政策更新</h2>
+      <p>如果本政策发生变更，我们会在本页面更新版本号和生效日期。重大变更会在应用内或 Microsoft Store 的版本说明中提示。更新后的政策自标明的生效日期起适用。</p>
+
+      <h2>12. 联系我们</h2>
+      <ul>
+        <li>运营者：xxhheol（Microsoft Store 发布者显示名）</li>
+        <li>联系邮箱：<a href="mailto:wanxinghaistudio@outlook.com">wanxinghaistudio@outlook.com</a></li>
+        <li>响应时间：一般在 3 个工作日内回复</li>
+      </ul>
+
+      <footer>
+        <p>本政策仅适用于通过 Microsoft Store 分发的 Windows 接收端。手机端「鸿影速递」App、网页接收端和 <a href="harmonycast-mac.html">Mac 接收端隐私政策</a>适用各自的隐私说明。</p>
+        <p>© 2027 xxhheol</p>
+      </footer>
+    </article>
+
+    <article id="en" lang="en" aria-labelledby="title-en">
+      <h1 id="title-en">HarmonyCast for Windows Privacy Policy</h1>
+      <a href="#zh-hans" lang="zh-Hans">简体中文</a>
+      <dl>
+        <dt>Operator</dt>
+        <dd>xxhheol (Microsoft Store publisher display name)</dd>
+        <dt>Version</dt>
+        <dd>1.0</dd>
+        <dt>Effective date</dt>
+        <dd><time datetime="2027-01-01">January 1, 2027</time></dd>
+        <dt>Scope</dt>
+        <dd>HarmonyCast receiver for Windows (desktop) distributed through the Microsoft Store</dd>
+        <dt>Contact email</dt>
+        <dd><a href="mailto:wanxinghaistudio@outlook.com">wanxinghaistudio@outlook.com</a></dd>
+      </dl>
+
+      <p>HarmonyCast is a local-network casting tool: a phone sends its screen and audio to a Windows PC on the same network. We care about your privacy. This policy explains how the Windows receiver handles your information. It applies only to the Windows receiver distributed through the Microsoft Store. The phone app, web receiver and Mac receiver are covered by their own privacy notices.</p>
+
+      <h2>1. Key points</h2>
+      <ul>
+        <li>No account is required. The app does not upload your personal information to developer or third-party servers, does not sell or share it, and does not connect to developer or third-party servers.</li>
+        <li>The app processes only the data needed for local-network casting on your PC (see Section 3), and that data stays on your PC.</li>
+        <li>The app does not include advertising, analytics, crash-reporting or push SDKs.</li>
+        <li>Video and audio are decoded and played in memory in real time. The app does not save them as recordings or send them through the cloud.</li>
+        <li>Device records, preferences and diagnostic logs are stored only on your PC. You can view, clear or delete them.</li>
+        <li>Connections between the phone and your PC use pairing authentication, and cast data is encrypted in transit with session keys.</li>
+      </ul>
+
+      <h2>2. Device discovery and QR pairing</h2>
+      <p>While running, the app uses mDNS (UDP 5353) to advertise the receiver and look for compatible phones on the local network. To identify devices, merge duplicate records and establish connections, it processes device names, models, device identifiers, local network addresses and ports.</p>
+      <p>Even before pairing, other devices on the same network may be able to see this PC’s name, hostname, local addresses, receiving port, operating system type, device form (laptop or desktop) and the stable system identifier provided by Windows (MachineGuid) through mDNS. Use the app only on networks you trust.</p>
+      <p>The pairing QR code contains this PC’s connection addresses and port, device name, device identifier, model, operating system type, device form and pairing key. Only let trusted phones scan it. Do not make the code, or any screenshot showing it, public.</p>
+
+      <h2>3. Data processed locally on your PC</h2>
+      <p>Except when you choose to send us a support email, the app does not upload the following data to developer or third-party servers.</p>
+      <ul>
+        <li><strong>Pairing key:</strong> a 32-byte key generated randomly on this PC (Base64Url encoded), stored in <code>%LOCALAPPDATA%\HarmonyCast\settings.json</code> under <code>harmonycast.pairingKey</code>. It is used to establish encrypted connections and recognize paired phones. It is provided to trusted phones through the pairing QR code and is not uploaded to any server. After you reset the key, the old key stops working.</li>
+        <li><strong>Connected device records:</strong> the device identifier, device name, model and last connection time of phones that have connected, stored in the same file under <code>knownPhones</code>. They are used for the device list, avoiding repeated confirmation and reconnecting.</li>
+        <li><strong>This PC’s device information:</strong> the Windows computer name, BIOS model name, device form (laptop or desktop), operating system type and Windows MachineGuid (system-provided device identifier). They are used to generate the QR code, advertise on the local network, identify this PC and authenticate pairing. The device name, OS type, device form and MachineGuid may be visible to devices on the same network through mDNS. The computer name, model, OS type, device form and device identifier are included in the QR code. This information is not uploaded to the internet.</li>
+        <li><strong>App preferences:</strong> volume, mute, color theme, video rotation, close-window behavior and waveform style, stored in <code>settings.json</code> to remember your choices.</li>
+        <li><strong>Network information:</strong> local network addresses, receiving port (TCP 9000–9100, first available port), and the IP address and port of the connected phone. They are used for device discovery, connections and network diagnostics. The current connection address may be written to the local diagnostic log.</li>
+        <li><strong>Diagnostic logs:</strong> stored in <code>%LOCALAPPDATA%\HarmonyCast\diag.log</code> and its rotated backup <code>diag.1.log</code>. Logs record start time, running state, current peer address and port, peer device name, identifier and model, frame rate, bitrate, decode and display latency, dropped frame and error counts, playback state, window size and similar metrics. They are used only for local troubleshooting.</li>
+        <li><strong>Cast content:</strong> video and audio are buffered, decoded and played in memory only. The app does not save them as video or audio files.</li>
+        <li><strong>Support email:</strong> when you email us, we receive your email address, message and attachments. We use them only to handle your request.</li>
+      </ul>
+      <p>The app does not read your documents, photos, contacts or location, does not use your microphone or camera, and does not capture your screen. The Windows receiver only receives cast data sent by a phone. It reads the Windows computer name, MachineGuid, BIOS model name and battery status (to determine laptop or desktop) as described above for device display, the QR code and pairing authentication. When you choose Copy Log Path (复制日志路径), the app writes the local log file path to the clipboard. It does not read clipboard contents.</p>
+
+      <h2>4. Network access and system permissions</h2>
+      <ul>
+        <li><strong>Local network:</strong> the app declares the <code>privateNetworkClientServer</code> capability and ships firewall rules allowing inbound TCP 9000–9100 and inbound and outbound UDP 5353. It uses these ports to discover devices, respond to connections and receive casts on the same local network.</li>
+        <li><strong>No internet access:</strong> the app does not contact developer or third-party servers, does not include an update checker, and does not need internet access for its main features.</li>
+        <li><strong>Desktop execution:</strong> as a WinUI 3 desktop app, the package declares the <code>runFullTrust</code> capability for the local UI, audio and video decoding and rendering, local settings and logs, and local network communication. This capability is not used to collect or upload your data.</li>
+        <li><strong>No extra permissions:</strong> the app does not require microphone, camera, location, notification, contacts or file-library permissions.</li>
+      </ul>
+
+      <h2>5. Data security</h2>
+      <ul>
+        <li>When a phone connects, the app first authenticates it with the pairing key. Each session generates an ephemeral ECDH key pair (NIST P-256) and derives session keys with HKDF-SHA256. Video, audio and control messages are encrypted frame by frame with AES-256-GCM.</li>
+        <li>Media connections accept only the encrypted v2 protocol and do not fall back to plaintext.</li>
+        <li>Control messages used for local device discovery and cast requests may exchange device names, addresses, ports and device identifiers in plain text. Cast video and audio are never sent in plain text.</li>
+        <li>The pairing key is randomly generated on your PC and stored only on your PC. Choose Settings → Transport Security → Reset Pairing Key to replace it. The old key stops working and all previously paired phones must scan the new QR code.</li>
+        <li>If your pairing QR code was exposed, or you want to revoke old pairings, stop casting and reset the pairing key.</li>
+        <li>Because connections require pairing authentication and are encrypted, other devices on the same network cannot authenticate or decrypt your cast content.</li>
+        <li>The Receiver Self-Test generates and receives a test stream on the local loopback interface. It does not use the local network or the internet.</li>
+      </ul>
+
+      <h2>6. Data sharing and third parties</h2>
+      <ul>
+        <li>We do not sell, rent, share, transfer or publicly disclose your data to third parties.</li>
+        <li>The app does not include advertising, analytics, crash-reporting or push SDKs and does not connect to developer servers.</li>
+        <li>Microsoft Store, as the distribution platform, may collect installation, purchase or usage data under Microsoft’s own privacy statement. Microsoft handles that data; the developer cannot view personal data in it.</li>
+        <li>If you email support, the email service is provided by Microsoft Outlook, and Microsoft may process related data under its privacy statement. We use your email only to respond to your request.</li>
+        <li>We do not operate a server-side database, and the developer does not hold your device records, cast content or diagnostic logs. We cooperate with competent authorities only where required by law and only for data we actually hold, such as a support email you sent us.</li>
+      </ul>
+
+      <h2>7. Retention and deletion</h2>
+      <ul>
+        <li>Data on your PC is retained until you delete or reset it or uninstall the app. We do not keep server-side copies.</li>
+        <li><strong>Device records:</strong> delete an individual entry in the device list, or choose Clear (清空) to remove all connected device records. Clearing records does not revoke the pairing key.</li>
+        <li><strong>Pairing key:</strong> choose Settings → Transport Security → Reset Pairing Key to create a new key and invalidate the old one.</li>
+        <li><strong>Diagnostic logs:</strong> each launch truncates <code>diag.log</code> and removes logs left by previous runs. If the current log exceeds about 10 MB during a run, it is rotated to <code>diag.1.log</code>, and only the most recent rotated copy is kept. Settings → Diagnostic Logs lets you reveal the log location or clear old logs. To delete logs from the current run, quit the app and delete <code>diag.log</code> and <code>diag.1.log</code> from <code>%LOCALAPPDATA%\HarmonyCast\</code>.</li>
+        <li><strong>All app data:</strong> quit the app and delete the <code>%LOCALAPPDATA%\HarmonyCast\</code> folder to remove settings, device records, the pairing key and logs. Uninstalling the Microsoft Store app removes the app files but does not automatically delete this self-managed data folder. If Windows leaves it behind, delete the folder after uninstalling.</li>
+      </ul>
+
+      <h2>8. Children’s privacy</h2>
+      <p>This app is a general-purpose local-network casting tool and is not directed to children. The app does not collect personal information from anyone, and we do not knowingly collect personal information from children.</p>
+
+      <h2>9. International data transfers</h2>
+      <p>The app itself does not transfer data across borders. Cast content, device records and diagnostic logs are processed only on your PC and between devices on the same local network. If you send us a support email, the email service provided by Microsoft Outlook may process and store the message outside China. If you do not agree, please do not send us email.</p>
+
+      <h2>10. Your rights</h2>
+      <p>Under applicable privacy laws, you may have the right to access, copy, correct, supplement or delete your personal information, to restrict or object to processing, to data portability, to withdraw consent where applicable, and to lodge a complaint with a supervisory authority. Because app data is stored on your PC, you can exercise these rights directly through the device list, Reset Pairing Key and deleting the data folder.</p>
+      <p>For support emails or other privacy requests, contact us at the email below. We may need to verify your request and will respond within the period required by applicable law, generally within 3 business days.</p>
+
+      <h2>11. Changes to this policy</h2>
+      <p>If this policy changes, we will update the version number and effective date on this page. We will notify you of material changes in the app or in the Microsoft Store release notes. The updated policy takes effect on the date shown.</p>
+
+      <h2>12. Contact us</h2>
+      <ul>
+        <li>Operator: xxhheol (Microsoft Store publisher display name)</li>
+        <li>Email: <a href="mailto:wanxinghaistudio@outlook.com">wanxinghaistudio@outlook.com</a></li>
+        <li>Response time: generally within 3 business days</li>
+      </ul>
+
+      <footer>
+        <p>This policy applies only to the Windows receiver distributed through the Microsoft Store. The HarmonyCast phone app, the web receiver and the <a href="harmonycast-mac.html">HarmonyCast for Mac Privacy Policy</a> have their own privacy notices.</p>
+        <p>© 2027 xxhheol</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
